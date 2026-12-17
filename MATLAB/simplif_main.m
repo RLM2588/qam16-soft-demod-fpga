@@ -65,7 +65,6 @@ meanErr = mean(abs(Errs(:)));
 fprintf('maxErr = %g, expected error = %g, MeanErr = %g\n', maxErr, 2^(-(shift+1)), meanErr);
 save bitOut.mat AllLlrSimplBitsOut;
 %%
-fid = fopen('rom_llr.mem', 'w');
+fid = fopen(sprintf('rom_llr_M%d_in%d_out%d.mem', M, binIn, binLlr), 'w');
 fprintf(fid, '%s\n', AllLlrSimplBitsOut);
 fclose(fid);
-%dlmwrite('rom_llr.mem', AllLlrSimplBitsOut, 'precision', '%s');
