@@ -1,0 +1,7 @@
+verilog xil_defaultlib  \
+"../../../../qam_soft_decisions_ip.gen/sources_1/ip/qam16_llr_rom/sim/qam16_llr_rom.v" \
+
+verilog xil_defaultlib "glbl.v"
+
+# Do not sort compile order
+nosort

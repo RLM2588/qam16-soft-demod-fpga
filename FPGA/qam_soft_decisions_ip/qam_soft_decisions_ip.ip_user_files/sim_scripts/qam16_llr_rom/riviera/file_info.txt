@@ -1,0 +1,3 @@
+blk_mem_gen_v8_4.v,verilog,blk_mem_gen_v8_4_8,../../../ipstatic/simulation/blk_mem_gen_v8_4.v,
+qam16_llr_rom.v,verilog,xil_defaultlib,../../../../qam_soft_decisions_ip.gen/sources_1/ip/qam16_llr_rom/sim/qam16_llr_rom.v,
+glbl.v,Verilog,xil_defaultlib,glbl.v

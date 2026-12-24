@@ -7,10 +7,10 @@
 // Design Name: qam_soft_decisions
 // Module Name: qam_soft_decisions
 // Project Name: qam_soft_decisions
-// Target Devices: 
+// Target Devices: Kintex UltraScale xcku025-ffva1156-2-e
 // Tool Versions: 
 // Description: A parameterizable QAM demodulator with soft decisions, 
-// based on a dual‑port ROM, storing values for one axis for a fixed value of N0.
+// based on a two ROM, storing values for one axis for a fixed value of N0.
 // 
 // Dependencies: rom_llr_M16_in8_out16.mem
 // 
@@ -25,7 +25,7 @@ module qam_soft_decisions #(
 	parameter int    WIDTH_I = 8 ,
 	parameter int    WIDTH_O = 16,
 	parameter int    QAM_M   = 16,
-	parameter string FILE_NAME = "rom_llr_M16_in8_out16.mem"
+	parameter string FILE_NAME = "C:/Users/Radiy/FPGA_projects/QAM_soft_demod/MATLAB/rom_llr_M16_in8_out16.mem"
 )(
 	input  logic                 clk  ,
 	input  logic [WIDTH_I - 1:0] din_x,
@@ -37,7 +37,8 @@ module qam_soft_decisions #(
 	localparam int ROM_DEPTH  = 2 << (WIDTH_I - 1);
 	localparam int ONE_AXIS   = WIDTH_O * WIDTH_AXIS;
 	
-	logic [ONE_AXIS - 1:0] rom [0:ROM_DEPTH - 1];
+	(* ram_style = "block" *) logic [ONE_AXIS - 1:0] rom [0:ROM_DEPTH - 1];
+//    logic [ONE_AXIS - 1:0] rom [0:ROM_DEPTH - 1];
 	logic [ONE_AXIS - 1:0] llr_x;
 	logic [ONE_AXIS - 1:0] llr_y;
 	

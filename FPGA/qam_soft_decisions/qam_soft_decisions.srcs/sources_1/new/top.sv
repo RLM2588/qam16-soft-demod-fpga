@@ -24,7 +24,7 @@ module top #(
 	parameter int    WIDTH_I = 8 ,
 	parameter int    WIDTH_O = 16,
 	parameter int    QAM_M   = 16,
-	parameter string FILE_NAME = "rom_llr_M16_in8_out16.mem"
+	parameter string FILE_NAME = "C:/Users/Radiy/FPGA_projects/QAM_soft_demod/MATLAB/rom_llr_M16_in8_out16.mem"
 )(
 	input  logic                 clk  ,
 	input  logic [WIDTH_I - 1:0] din_x,

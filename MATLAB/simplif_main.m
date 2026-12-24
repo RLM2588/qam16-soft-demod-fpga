@@ -49,8 +49,15 @@ shift = binLlr - nowLog;
 AllLlrSimplBits = reshape(string(dec2bin(...
     mod(round(AllLlrSimpl * 2^shift), 2^binLlr), binLlr)), 2^binIn, log2(m));
 
-AllLlrSimplBitsOut = AllLlrSimplBits(:, 1) + AllLlrSimplBits(:, 2);
+AllLlrSimplBitsNoOrder = AllLlrSimplBits(:, 1) + AllLlrSimplBits(:, 2);
+% Llr генерировались от отрицательных до положительных по возрастанию, но 
+% для ROM значения идут от 0 до +Max, потом от -Max до -1
+N = 2^binIn;
+half = N / 2; 
 
+AllLlrSimplBitsOut = [AllLlrSimplBitsNoOrder(half+1:N, :); ...
+                      AllLlrSimplBitsNoOrder(1:half, :)];
+% Проверка
 vals = bin2dec(AllLlrSimplBits);
 isNeg = startsWith(AllLlrSimplBits, "1");
 vals(isNeg) = vals(isNeg) - 2^binLlr;
@@ -66,5 +73,14 @@ fprintf('maxErr = %g, expected error = %g, MeanErr = %g\n', maxErr, 2^(-(shift+1
 save bitOut.mat AllLlrSimplBitsOut;
 %%
 fid = fopen(sprintf('rom_llr_M%d_in%d_out%d.mem', M, binIn, binLlr), 'w');
+fprintf(fid, '%s\n', AllLlrSimplBitsOut);
+fclose(fid);
+%%
+AllLlrSimplBitsOutCoe = AllLlrSimplBitsOut + ",";
+AllLlrSimplBitsOutCoe(N) = AllLlrSimplBitsOut(N) + ";";
+
+fid = fopen(sprintf('rom_llr_M%d_in%d_out%d.coe', M, binIn, binLlr), 'w');
+fprintf(fid, 'memory_initialization_radix=2;\n');
+fprintf(fid, 'memory_initialization_vector=\n');
 fprintf(fid, '%s\n', AllLlrSimplBitsOut);
 fclose(fid);
