@@ -22,12 +22,12 @@
 
 
 module qam_soft_decisions #(
-	parameter int WIDTH_I = 8 ,
-	parameter int WIDTH_O = 16,
-	parameter int QAM_M   = 16,
+	parameter int    WIDTH_I = 8 ,
+	parameter int    WIDTH_O = 16,
+	parameter int    QAM_M   = 16,
 	parameter string FILE_NAME = "rom_llr_M16_in8_out16.mem"
 )(
-	input  logic clk                  ,
+	input  logic                 clk  ,
 	input  logic [WIDTH_I - 1:0] din_x,
 	input  logic [WIDTH_I - 1:0] din_y,
 	output logic [WIDTH_O - 1:0] llr [0:$clog2(QAM_M) - 1]

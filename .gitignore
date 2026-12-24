@@ -1,1 +1,13 @@
 *.mat
+
+*.cache/
+*.hw/
+*.sim/
+*.runs/
+build/
+
+*.jou
+*.log
+*.str
+
+Thumbs.db
